@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Lab.css">
+  <title>My Animation</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 150vh;
+    }
+  </style>
+
+</head>
+
+<body>
+  <nav class="navbar">
+
+    <!-- Left: Brand / Logo -->
+    <a href="#" class="brand">My Brand</a>
+    <!-- Center: Navigation links -->
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <!-- Right: CTA Button -->
+    <a href="#" class="btn-cta">Get Started</a>
+  </nav>
+
+  <style>
+    .navbar {
+      display: flex;
+      /* Activate Flexbox */
+      justify-content: space-between;
+      /* Spread items across the row */
+      align-items: center;
+      /* Vertically center all items */
+      padding: 0 32px;
+      height: 60px;
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
+      position: sticky; top: 0;
+      /* Make navbar stick to top on scroll */
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      /* The <ul> itself is also a flex container */
+      list-style: none;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 6px 14px;
+      border-radius: 6px;
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+
+    .btn-cta {
+      padding: 8px 18px;
+      background: #3b82f6;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-cta:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+      }
+
+  </style>
+
+  <main class="content">
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="cards">
+
+      <div class="card card-pulse">
+        <div class="card-icon">🎨</div>
+        <h3>Design</h3>
+        <p>Beautiful interfaces crafted with care.</p>
+      </div>
+
+      <div class="card card-pulse">
+        <div class="card-icon">⚡</div>
+        <h3>Performance</h3>
+        <p>Fast, smooth experiences on every device.</p>
+      </div>
+
+      <div class="card card-pulse">
+        <div class="card-icon">🔒</div>
+        <h3>Security</h3>
+        <p>Built-in protection at every layer.</p>
+      </div>
+
+      <div class="card card-pulse">
+        <div class="card-icon"><img src="soul.png" alt=""></div>
+        <h3>Health</h3>
+        <p>We provide healthcare services.</p>
+      </div>
+        <div class="card card-pulse">
+        <div class="card-icon"><img src="spr_sans_d(0).png" alt=""></div>
+        <h3>Xray</h3>
+        <p>Get your bones examined.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="loader-overlay">
+    <div class="loader-shape"></div>
+    <p class="loader-text">Loading...</p>
+  </div>
+
+  <style>
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      /* Shorthand for top/right/bottom/left: 0 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: #060810;
+    }
+
+    .loader-shape {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #4f8ef7, #a78bfa);
+      /* animation applied in the next step */
+    }
+
+    .loader-text {
+      font-size: 0.85rem;
+      color: #4a5568;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <style>
+    .content {
+      max-width: 960px;
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 28px;
+      color: #f1f5f9;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      /* Allows cards to wrap on small screens */
+    }
+
+    .card {
+      flex: 1 1 200px;
+      /* Grow, shrink, minimum 200px wide */
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 24px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .card:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      border-color: #3b82f6;
+      background: #13203a;
+    }
+
+    .card-pulse::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid #3b82f6;
+      border-radius: 12px;
+      opacity: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .card-pulse:hover::after {
+            animation: pulse-ring 1.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+      @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin-bottom: 6px;
+      color: #f9fafb;
+    }
+
+    .card p {
+      font-size: 0.875rem;
+      color: #6b7280;
+
+    }
+  </style>
+
+
+  <style>
+    /* ADD these lines to the existing .card rule above */
+    .card {
+      /* ... existing properties ... */
+      transition: transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+    }
+
+    /* NEW: hover state */
+    .card:hover {
+      transform: translateY(-8px);
+      /* Move card upward */
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      /* Add depth shadow */
+      border-color: #3b82f6;
+      /* Highlight border */
+      background: #13203a;
+      /* Slightly lighter bg */
+    }
+  </style>
+
+
+  <style>
+    @keyframes morph-loader {
+
+      /* ① Phase 1: Circle sitting at rest */
+      0% {
+        border-radius: 50%;
+        transform: translateY(0px) rotate(0deg);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0);
+        /* Ease-in (accelerate) */
+        filter: hue-rotate(0deg);
+      }
+
+      /* ① Phase 1 end: Circle hits ground and squishes */
+      20% {
+        border-radius: 50%;
+        transform: translateY(36px) rotate(0deg) scaleX(1.25) scaleY(0.7);
+        animation-timing-function: cubic-bezier(0.33, 1, 0.66, 1);
+        /* Ease-out (decelerate) */
+        filter: hue-rotate(0deg);
+      }
+
+      /* ② Phase 2: Launches high, morphs into rounded square */
+      40% {
+        border-radius: 24%;
+        /* <-- This is where the shape changes! */
+        transform: translateY(-44px) rotate(0deg) scaleX(1) scaleY(1);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0);
+        filter: hue-rotate(0deg);
+      }
+
+      /* ③ Phase 3: Spinning in the air */
+      55% {
+        border-radius: 22%;
+        transform: translateY(-44px) rotate(90deg);
+        animation-timing-function: cubic-bezier(0.33, 0, 0.66, 0);
+        filter: hue-rotate(90deg);
+      }
+
+      70% {
+        border-radius: 22%;
+        transform: translateY(-44px) rotate(180deg);
+        animation-timing-function: cubic-bezier(0.33, 1, 0.66, 1);
+        filter: hue-rotate(180deg);
+      }
+
+      /* ④ Phase 4: Falls back, squishes on landing */
+      85% {
+        border-radius: 22%;
+        transform: translateY(36px) rotate(270deg) scaleX(1.2) scaleY(0.75);
+        animation-timing-function: cubic-bezier(0.33, 1, 0.66, 1);
+        filter: hue-rotate(270deg);
+      }
+
+      /* ④ Back to start — creates smooth loop */
+      100% {
+        border-radius: 50%;
+        transform: translateY(0px) rotate(360deg);
+        filter: hue-rotate(360deg);
+      }
+
+    }
+
+    /* end @keyframes */
+  </style>
+
+  <style>
+    .loader-shape {
+      /* ... existing properties ... */
+      animation: morph-loader 2.4s ease-in-out infinite;
+      /*            ↑name        ↑duration ↑timing  ↑loop */
+    }
+  </style>
+
+  <style>
+    .nav-links a {
+      /* ... existing properties ... */
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: #1f2937;
+      color: #f9fafb;
+    }
+
+    .btn-cta {
+      /* ... existing properties ... */
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-cta:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+  </style>
+
+  <style>
+    /* Add to CSS first — smooth fade-out transition */
+    .loader-overlay {
+      /* ... existing properties ... */
+      transition: opacity 0.6s ease;
+    }
+
+    .loader-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <script>
+    const overlay = document.querySelector('.loader-overlay');
+    setTimeout(() => {
+      overlay.classList.add('hidden');
+    }, 3000); // 3000ms = 3 seconds
+
+  </script>
+
+</body>
+
+</html>
